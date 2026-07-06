@@ -36,6 +36,10 @@ agent:
   # Use claude-fable-5 for Anthropic's most capable (Mythos-class) model.
   # Note: ~2x the cost of Opus 4.8 ($10/$50 per MTok in/out).
   cron_model: claude-sonnet-4-6  # Cheaper model for cron jobs
+  # Extra Anthropic models offered in the web composer's model picker (alongside
+  # `model`). Lets you switch a message to a stronger model like Fable 5 on demand.
+  selectable_models:
+    - claude-fable-5
   title_model: claude-haiku-4-5-20251001  # Session title generation
   max_turns: 50                  # Max agentic turns per request
   max_concurrent: 4              # Max concurrent agent sessions

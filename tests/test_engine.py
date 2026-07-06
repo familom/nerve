@@ -130,6 +130,16 @@ def test_claude_system_prompt_excludes_codex_runbook_policy(tmp_path):
     assert "Codex-native skills" not in str(options.system_prompt)
 
 
+def test_agent_config_selectable_models():
+    # Defaults to an empty list (only the default model is selectable).
+    assert AgentConfig.from_dict({}).selectable_models == []
+    # Explicit list preserved; None coerces to [].
+    assert AgentConfig.from_dict(
+        {"selectable_models": ["claude-fable-5"]}
+    ).selectable_models == ["claude-fable-5"]
+    assert AgentConfig.from_dict({"selectable_models": None}).selectable_models == []
+
+
 # ---------------------------------------------------------------------------
 # ClaudeClient.receive_turn — per-message idle timeout (hung-CLI detection)
 # ---------------------------------------------------------------------------

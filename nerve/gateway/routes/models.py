@@ -80,8 +80,15 @@ async def list_models(user: dict = Depends(require_auth)):
         "diagnostics": {"codex": codex_preflight},
     }
 
+    # Default model first, then any extra selectable Anthropic models
+    # (config.agent.selectable_models), de-duplicated, order preserved.
+    anthropic_ids: list[str] = [default_model]
+    for m in config.agent.selectable_models:
+        if m and m not in anthropic_ids:
+            anthropic_ids.append(m)
+
     models: list[dict[str, str]] = [
-        {"id": default_model, "provider": "anthropic", "backend": "claude"},
+        {"id": m, "provider": "anthropic", "backend": "claude"} for m in anthropic_ids
     ]
     if codex_preflight.get("available"):
         models.extend({

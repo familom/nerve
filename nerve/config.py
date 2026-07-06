@@ -143,6 +143,9 @@ class AgentConfig:
     cron_backend: str = ""
     model: str = "claude-opus-4-8"
     cron_model: str = "claude-sonnet-4-6"
+    # Extra Anthropic chat models to offer in the composer's model picker
+    # alongside `model`. Empty = only the default model is selectable.
+    selectable_models: list[str] = field(default_factory=list)
     title_model: str = "claude-haiku-4-5-20251001"  # Session title generation
     max_turns: int = 100
     max_concurrent: int = 4
@@ -202,6 +205,7 @@ class AgentConfig:
             cron_backend=str(d.get("cron_backend") or "").strip().lower(),
             model=d.get("model", "claude-opus-4-8"),
             cron_model=d.get("cron_model", "claude-sonnet-4-6"),
+            selectable_models=list(d.get("selectable_models") or []),
             title_model=d.get("title_model", "claude-haiku-4-5-20251001"),
             max_turns=d.get("max_turns", 100),
             max_concurrent=d.get("max_concurrent", 4),
